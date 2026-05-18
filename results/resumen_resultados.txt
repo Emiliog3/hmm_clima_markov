@@ -1,0 +1,52 @@
+RESULTADOS DE LA SIMULACIÓN HMM DE CLIMA
+======================================================================
+
+Primeras 10 observaciones:
+Día 1: Nublado -> Humedad Media
+Día 2: Lluvioso -> Humedad Alta
+Día 3: Soleado -> Humedad Alta
+Día 4: Nublado -> Humedad Alta
+Día 5: Soleado -> Humedad Baja
+Día 6: Soleado -> Humedad Alta
+Día 7: Soleado -> Humedad Media
+Día 8: Soleado -> Humedad Baja
+Día 9: Soleado -> Humedad Baja
+Día 10: Nublado -> Humedad Media
+
+Número de días por estado climático:
+- Soleado: 12 días (40.00%)
+- Nublado: 12 días (40.00%)
+- Lluvioso: 6 días (20.00%)
+
+Porcentaje de cada tipo de humedad observada:
+- Humedad Baja: 11 veces (36.67%)
+- Humedad Media: 11 veces (36.67%)
+- Humedad Alta: 8 veces (26.67%)
+
+Matriz de confusión entre estados y observaciones:
+Observacion visible  Humedad Alta  Humedad Baja  Humedad Media
+Estado oculto                                                 
+Lluvioso                        4             0              2
+Nublado                         2             3              7
+Soleado                         2             8              2
+
+Distribución estacionaria teórica:
+- Soleado: 45.6522%
+- Nublado: 28.2609%
+- Lluvioso: 26.0870%
+
+Probabilidad conjunta de la secuencia simulada:
+- P(secuencia): 2.90588790e-26
+
+Análisis de convergencia:
+- 10 simulaciones: Soleado 49.00%, Nublado 28.00%, Lluvioso 23.00%, error 3.3478%
+- 50 simulaciones: Soleado 47.53%, Nublado 28.47%, Lluvioso 24.00%, error 2.0870%
+- 100 simulaciones: Soleado 49.33%, Nublado 27.93%, Lluvioso 22.73%, error 3.6812%
+- 200 simulaciones: Soleado 47.42%, Nublado 27.68%, Lluvioso 24.90%, error 1.7645%
+- 500 simulaciones: Soleado 46.35%, Nublado 28.57%, Lluvioso 25.08%, error 1.0070%
+- 1000 simulaciones: Soleado 46.60%, Nublado 28.06%, Lluvioso 25.34%, error 0.9478%
+- 1500 simulaciones: Soleado 46.86%, Nublado 28.04%, Lluvioso 25.10%, error 1.2078%
+- 2000 simulaciones: Soleado 46.86%, Nublado 28.04%, Lluvioso 25.10%, error 1.2062%
+
+Interpretación académica:
+El modelo permite representar un proceso donde el clima real no se observa directamente, pero puede analizarse a partir de señales visibles como la humedad. La matriz de transición explica la dinámica entre estados climáticos, mientras que la matriz de emisión explica la probabilidad de observar cada nivel de humedad en función del estado oculto. Por ello, el HMM es pertinente para este problema, ya que permite simular y analizar un fenómeno con información parcialmente observable.
